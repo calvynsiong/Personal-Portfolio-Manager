@@ -1,0 +1,73 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                      String    @id @default(cuid())
+  email                   String    @unique
+  name                    String?
+  googleId                String?   @unique
+  profilePicture          String?
+  birthYear               Int?
+  annualIncome            Float?
+  pensionAdjustment       Float?    @default(0)
+  firstContributionYear   Int?
+  createdAt               DateTime  @default(now())
+  updatedAt               DateTime  @updatedAt
+  
+  // Relationships
+  accounts                Account[]
+  
+  @@map("users")
+}
+
+model Account {
+  id            String      @id @default(cuid())
+  userId        String
+  name          String      // Changed from accountName to name
+  accountType   AccountType
+  broker        String      // Changed from institution to broker
+  accountNumber String?
+  balance       Float       @default(0)
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+  
+  // Relationships
+  user          User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  holdings      Holding[]
+  
+  @@map("accounts")
+}
+
+model Holding {
+  id            String   @id @default(cuid())
+  accountId     String
+  symbol        String
+  companyName   String?
+  shares        Float
+  averagePrice  Float
+  currentPrice  Float
+  currency      String   @default("CAD")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  
+  // Relationships
+  account       Account  @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  
+  @@map("holdings")
+}
+
+enum AccountType {
+  TFSA
+  RRSP
+  FHSA
+  NON_REGISTERED @map("Non-Registered")
+}

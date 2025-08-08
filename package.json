@@ -1,0 +1,44 @@
+{
+  "name": "canadian-portfolio-tracker",
+  "version": "1.0.0",
+  "description": "Canadian investment portfolio tracking app with React Native frontend and Express.js backend",
+  "main": "index.js",
+  "scripts": {
+    "install:frontend": "cd frontend && npm install",
+    "install:backend": "cd backend && npm install",
+    "install:all": "npm run install:frontend && npm run install:backend",
+    "dev:frontend": "cd frontend && npm start",
+    "dev:backend": "cd backend && npm run dev",
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "build:frontend": "cd frontend && npm run build",
+    "build:backend": "cd backend && npm run build",
+    "build": "npm run build:backend && npm run build:frontend",
+    "test:frontend": "cd frontend && npm test",
+    "test:backend": "cd backend && npm test",
+    "test": "npm run test:backend && npm run test:frontend",
+    "setup": "npm run install:all",
+    "postinstall": "npm run install:all"
+  },
+  "keywords": [
+    "react-native",
+    "typescript",
+    "express",
+    "postgresql",
+    "portfolio-tracker",
+    "canadian-taxes",
+    "tfsa",
+    "rrsp",
+    "fhsa"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "dependencies": {
+    "@react-native-async-storage/async-storage": "^2.2.0",
+    "expo-secure-store": "14.2.3",
+    "react-native-safe-area-context": "^5.5.2",
+    "react-native-screens": "^4.13.1"
+  }
+}
